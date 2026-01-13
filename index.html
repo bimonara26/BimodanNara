@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bimonara | Fun Learning for Little Explorers</title>
+    <style>
+        /* BIMONARA DESIGN SYSTEM
+           Colors: 
+           - Primary Green: #58cc02 (Duolingo Style)
+           - Primary Blue: #1cb0f6
+           - Primary Yellow: #ffc800
+           - Text: #4b4b4b
+           - Background: #ffffff / #f7f7f7
+        */
+
+        :root {
+            --green: #58cc02;
+            --green-dark: #46a302;
+            --blue: #1cb0f6;
+            --yellow: #ffc800;
+            --orange: #ff9600;
+            --text-dark: #4b4b4b;
+            --text-light: #777777;
+            --bg-light: #f7f7f7;
+            --white: #ffffff;
+            --border-radius: 24px;
+            --shadow: 0 4px 0 rgba(0,0,0,0.1);
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-color: var(--white);
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3 {
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+
+        /* --- LAYOUT UTILITIES --- */
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 0;
+        }
+
+        .section-center {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 16px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.1s, filter 0.2s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            box-shadow: 0 5px 0 rgba(0,0,0,0.2);
+            margin: 0.5rem;
+        }
+
+        .btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 rgba(0,0,0,0.2);
+        }
+
+        .btn-green {
+            background-color: var(--green);
+            color: white;
+        }
+
+        .btn-blue {
+            background-color: var(--blue);
+            color: white;
+        }
+
+        .btn-white {
+            background-color: var(--white);
+            color: var(--blue);
+            border: 2px solid #e5e5e5;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            padding: 1.5rem 0;
+            background: var(--white);
+            border-bottom: 2px solid #e5e5e5;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--green);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--green);
+            border-radius: 8px;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 4rem 1rem;
+            background: var(--white);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--green);
+        }
+
+        .hero-image-placeholder {
+            width: 300px;
+            height: 400px;
+            background: var(--bg-light);
+            border: 4px solid #e5e5e5;
+            border-radius: 40px;
+            margin-top: 2rem;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .app-mockup-inner {
+            width: 85%;
+            height: 90%;
+            background: var(--white);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        /* --- FEATURES SECTION --- */
+        .features {
+            background-color: var(--bg-light);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            border: 2px solid #e5e5e5;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 1.5rem;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .bg-green { background: #ddf4ff; color: var(--blue); }
+        .bg-blue { background: #d7ffb8; color: var(--green); }
+        .bg-yellow { background: #fff4d1; color: var(--orange); }
+
+        /* --- TRUST/SAFETY SECTION --- */
+        .safety {
+            background: var(--white);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .safety-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .safety-image {
+            flex: 1;
+            min-width: 300px;
+            background: var(--yellow);
+            height: 350px;
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 5rem;
+        }
+
+        /* --- CTA --- */
+        .cta {
+            background-color: var(--blue);
+            color: white;
+            text-align: center;
+            border-radius: 40px;
+            margin: 4rem auto;
+            padding: 4rem 2rem;
+        }
+
+        .cta h2 { color: white; }
+        .cta p { color: rgba(255,255,255,0.9); }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #235390;
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .footer-links {
+            margin: 2rem 0;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            opacity: 0.8;
+        }
+
+        .footer-links a:hover { opacity: 1; }
+
+        /* --- RESPONSIVE ADJUSTMENTS --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .container { padding: 3rem 0; }
+            .safety-image { order: -1; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-content">
+            <a href="#" class="logo">
+                <div class="logo-icon"></div>
+                Bimonara
+            </a>
+            <a href="#download" class="btn btn-blue" style="padding: 0.6rem 1.2rem; font-size: 0.8rem;">Get the App</a>
+        </div>
+    </nav>
+
+    <header class="hero container">
+        <div class="section-center">
+            <h1>Big adventures for little minds.</h1>
+            <p>Bimonara is a playful learning companion designed specifically for children aged 4 to 7. We turn screen time into growth time through curiosity-led games.</p>
+            <div class="hero-btns">
+                <a href="#download" class="btn btn-green">Start Learning</a>
+                <a href="#about" class="btn btn-white">How it works</a>
+            </div>
+        </div>
+
+        <div class="hero-image-placeholder">
+            <div class="app-mockup-inner">
+                <div style="width: 40px; height: 10px; background: #eee; border-radius: 5px; margin: 0 auto 20px;"></div>
+                <div style="height: 150px; background: var(--bg-light); border-radius: 15px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; font-size: 3rem;">🎨</div>
+                <div style="width: 70%; height: 12px; background: #eee; margin-bottom: 10px;"></div>
+                <div style="width: 50%; height: 12px; background: #eee; margin-bottom: 20px;"></div>
+                <div style="display: flex; gap: 10px;">
+                    <div style="flex: 1; height: 40px; background: var(--green); border-radius: 10px;"></div>
+                    <div style="flex: 1; height: 40px; background: var(--blue); border-radius: 10px;"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="features">
+        <div class="container">
+            <div class="section-center">
+                <h2>Why parents love Bimonara</h2>
+                <p>We believe learning should feel like play. Our app focuses on core developmental milestones through interactive storytelling and gentle challenges.</p>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <div class="card-icon bg-green">🧩</div>
+                    <h3>Early Logic</h3>
+                    <p>Foundational math and logic puzzles that adapt to your child's pace, building confidence one step at a time.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon bg-blue">📚</div>
+                    <h3>Story Worlds</h3>
+                    <p>Interactive books that encourage reading readiness and vocabulary through immersive audio-visual journeys.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon bg-yellow">🌟</div>
+                    <h3>Creative Play</h3>
+                    <p>Open-ended drawing and building tools that let kids express their imagination without limits or high-stakes goals.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container safety">
+        <div class="safety-image">
+            🛡️
+        </div>
+        <div class="safety-content">
+            <h2>Safety is our superpower.</h2>
+            <p>As parents ourselves, we know that digital safety isn't optional—it's the foundation of everything we build.</p>
+            <ul style="list-style: none;">
+                <li style="margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 10px;">
+                    <span style="color: var(--green); font-weight: bold;">✓</span>
+                    <span><strong>100% Ad-Free:</strong> No interruptions, no external links, and no accidental purchases.</span>
+                </li>
+                <li style="margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 10px;">
+                    <span style="color: var(--green); font-weight: bold;">✓</span>
+                    <span><strong>COPPA Compliant:</strong> We don't collect private data. Your child’s journey stays on your device.</span>
+                </li>
+                <li style="margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 10px;">
+                    <span style="color: var(--green); font-weight: bold;">✓</span>
+                    <span><strong>Parental Dashboard:</strong> Set screen time limits and view progress reports easily.</span>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="download" class="container">
+        <div class="cta">
+            <h2>Ready to start the adventure?</h2>
+            <p>Join over 50,000 families growing with Bimonara every day.</p>
+            <div style="margin-top: 2rem;">
+                <a href="#" class="btn btn-green">Download for iOS</a>
+                <a href="#" class="btn btn-white">Coming to Android</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container" style="padding: 0;">
+            <h3>Bimonara</h3>
+            <p style="color: rgba(255,255,255,0.7); max-width: 500px; margin: 0 auto;">Making early childhood education accessible, safe, and incredibly fun for families everywhere.</p>
+            
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Parent Guide</a>
+                <a href="#">Support</a>
+            </div>
+
+            <p style="font-size: 0.9rem; color: rgba(255,255,255,0.5);">© 2024 Bimonara Education Inc. Built with love for the next generation.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
